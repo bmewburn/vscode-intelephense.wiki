@@ -82,7 +82,7 @@ interface View
 
 Using the helper file approach above can be useful in overriding any vendor symbol declarations as intelephense will prioritise project declared symbols over vendor declared symbols.
 
-If classes, interface or traits have override definitions then intelephense will treat them as partial types and merge them with the vendor defined types. Overrides should not extend or implement different classes or interfaces to the vendor definitions as `implements` and `extends` values are not merged.
+If classes, interfaces or traits have override definitions then intelephense will treat them as partial types and merge them with the vendor declared types. Overrides should not extend or implement different classes or interfaces to the vendor declarations as `implements` and `extends` values are not merged.
 
 There are also packages that provide or generate IDE helper files that may improve the experience when using various frameworks and libraries. 
 For example:
