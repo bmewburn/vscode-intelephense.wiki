@@ -1,4 +1,4 @@
-### Visual Studio Code
+## Visual Studio Code
 
 Visual Studio Code users should install the Intelephense extension from within the extensions view or download from the [marketplace](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client).
 
@@ -17,23 +17,23 @@ Visual Studio Code users should install the Intelephense extension from within t
 
 Further configuration options are available in the `intelephense` section of settings.
 
-### Other Editors
+## Other Editors
 
-#### Requirements
+### Requirements
 [Node.js 20+](https://nodejs.org)
 
-#### Server Installation
+### Server Installation
 ```
 npm i intelephense -g
 ```
 
-#### Language Server Protocol (LSP) Client
+### Language Server Protocol (LSP) Client
 
 Intelephense needs an LSP compliant client to communicate with and integrate features into the editor. A list of editors and clients that support the LSP can be found at https://microsoft.github.io/language-server-protocol/implementors/tools/.
 
 Please follow the setup guide of the relevant tool. The Information below may help in configuring the client.
 
-#### Run
+### Run
 ```
 intelephense {transport}
 ```  
@@ -43,7 +43,7 @@ Where `{transport}` is one of:
 * `--socket={number}`
 * `--pipe={string}`
 
-#### Initialisation Options
+### Initialisation Options
 
 ```typescript
 interface InitialisationOptions {
@@ -64,7 +64,7 @@ interface InitialisationOptions {
 }
 ```
 
-#### Capabilities
+### Capabilities
 <details>
 	<summary>Server capabilities JSON returned from `initialize` request.</summary>
 	
@@ -117,7 +117,7 @@ interface InitialisationOptions {
 ```
 </details>
 
-#### Configuration Options
+### Configuration Options
 
 Configuration keys below are given in dot notation. The server expects the client to send, for example, `intelephense.files.exclude` as `{"intelephense": {"files": {"exclude": []}`.
 
