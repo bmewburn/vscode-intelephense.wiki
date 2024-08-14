@@ -119,7 +119,7 @@ interface InitialisationOptions {
 
 ## Configuration Options
 
-Configuration keys below are given in dot notation. The server expects the client to send, for example, `intelephense.files.exclude` as `{"intelephense": {"files": {"exclude": []}`.
+Configuration keys below are given in dot notation. The server expects the client to send, for example, `intelephense.files.exclude` as `{"intelephense": {"files": {"exclude": []}}}`.
 
 <details>
 	<summary>JSON schema for `workspace/configuration` request data</summary>
