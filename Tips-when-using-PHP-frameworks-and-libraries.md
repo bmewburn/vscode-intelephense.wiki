@@ -27,7 +27,7 @@ function view(): View
 view()->customViewMethod(); //undefined method 😭
 ```
 
-There are several ways to workaround the problem above. These workarounds can fall into two categories. Either they become of the project executable code itself, or they are are defined in a non-executable helper file and are there only to override the default Intelephense behaviour.
+There are several ways to workaround the problem above. These workarounds can fall into two categories. Either they become part of the project executable code itself, or they are are declared in a non-executable helper file and are there only to override the default Intelephense behaviour.
 
 **Solutions that form part of the exectuable code**
 
