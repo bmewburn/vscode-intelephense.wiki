@@ -1,8 +1,13 @@
-# Tips when using PHP frameworks and libraries
+Intelephense does not run any PHP code and instead statically analyses a project. Limited or unexpected language intelligence can sometimes be provided if the framework:
 
-Intelephense does not run any PHP code and instead statically analyses it. If the framework defines types at runtime, uses interfaces heavily, uses a lot of `__get`/`__call`/`__callStatic` magic, and/or has insufficient type declarations/annotations then this can lead to reduced language intelligence being provided. Undefined symbol diagnostics may appear even though the code may work when executed. 
+* Declares types at runtime.
+* Uses interfaces heavily.
+* Uses `__get`/`__call`/`__callStatic` magic heavily.
+* Has insufficient or incorrect type declarations/annotations. 
 
-For example, the framework may return an interface from a helper method but the project has been bootstrapped to use a particular concrete type that has additional methods not declared on the interface.
+In such cases you may notice lack of completion suggestions, trouble jumping to definitions or undefined symbol diagnostics may appear even though the code may work when executed.
+
+For example, a common problem can be when a framework returns an interface from a helper method but the project has been bootstrapped to use a particular concrete type that has additional methods not declared on the interface.
 
 ```php
 <?php
@@ -24,7 +29,9 @@ view()->customViewMethod(); //undefined method 😭
 
 There are several ways to workaround the problem above. These workarounds can fall into two categories. Either they become of the project executable code itself, or they are are defined in a non-executable helper file and are there only to override the default Intelephense behaviour.
 
-#### Solutions that form part of the exectuabe code.
+**Solutions that form part of the exectuable code**
+
+The advantage here is that problems in the code would become more apparent if the bootstrapping logic ever changed and returned a different class. The disadvantage is it's more code to write and perhaps difficult to retrofit to existing code.
 
 ```php
 
@@ -37,7 +44,8 @@ if (! $view instanceof CustomView) {
 }
 $view->customViewMethod();
 
-//or
+//Or with an annotation.
+//This won't alter the execution of the code but still involves modifying the executable code.
 
 /** @var CustomView $view */
 $view = view();
@@ -51,10 +59,12 @@ function customView(): CustomView
   return $view;
 }
 
-$view = customView();
+customView()->customViewMethod();
 ```
 
-#### Solutions that do not form part of the project executable code and only inform intelephense.
+**Solutions that do not form part of the project executable code and only help Intelephense**
+
+The advantage here is that it can be retrofitted easily to existing code and applies to all usages of the symbol. The disadvantage is that it could suppress an actual error that Intelephense would otherwise detect.
 
 ```php
 <?php
@@ -69,6 +79,10 @@ interface View
   function customViewMethod();
 }
 ```
+
+Using the helper file approach above can be useful in overriding any vendor symbol declarations as intelephense will prioritise project declared symbols over vendor declared symbols.
+
+If classes, interface or traits have override definitions then intelephense will treat them as partial types and merge them with the vendor defined types. Overrides should not extend or implement different classes or interfaces to the vendor definitions as `implements` and `extends` values are not merged.
 
 There are also packages that provide or generate IDE helper files that may improve the experience when using various frameworks and libraries. 
 For example:
