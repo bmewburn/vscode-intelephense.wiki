@@ -1,0 +1,1 @@
+Support the development of this extension and access additional features through buying a licence at https://intelephense.com
