@@ -1,5 +1,3 @@
-## Installation
-
 ### Visual Studio Code
 
 Visual Studio Code users should install the Intelephense extension from within the extensions view or download from the [marketplace](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client).
@@ -22,7 +20,7 @@ Further configuration options are available in the `intelephense` section of set
 ### Other Editors
 
 #### Requirements
-[Node.js 12+](https://nodejs.org)
+[Node.js 20+](https://nodejs.org)
 
 #### Server Installation
 ```
@@ -76,44 +74,53 @@ interface InitialisationOptions {
 	documentSymbolProvider: true,
 	workspaceSymbolProvider: true,
 	completionProvider: {
-		triggerCharacters: [
-			//php
-			'$', '>', ':', '\\', '/',
-			//phpdoc
-			'*',
-			// html/js
-			'.', '<'
-		],
-		resolveProvider: true
+	    triggerCharacters: [
+		//php
+		'$', '>', ':', '\\', '/', '\'', '"',
+		//phpdoc
+		'*',
+		// html/js
+		'.', '<'
+	    ],
+	    resolveProvider: true
 	},
 	signatureHelpProvider: {
-		triggerCharacters: ['(', ',']
+	    triggerCharacters: ['(', ',', ':']
 	},
 	definitionProvider: true,
 	referencesProvider: true,
 	hoverProvider: true,
-	documentFormattingProvider: true,	    //Dynamic registration if available.
-    documentRangeFormattingProvider: true,  //Dynamic registration if available.
+	documentFormattingProvider: true,       //Dynamic registration if available.
+        documentRangeFormattingProvider: true,  //Dynamic registration if available.
 	documentHighlightProvider: true,	
 	workspace: {
-		workspaceFolders: {
-			supported: true,
-			changeNotifications: true
-		}
+	    workspaceFolders: {
+		supported: true,
+		changeNotifications: true
+	    }
 	},
-	foldingRangeProvider: true,		//With licence key only.
+	foldingRangeProvider: true,     //With licence key only.
 	implementationProvider: true,	//With licence key only.
-	declarationProvider: true,		//With licence key only.
-	renameProvider: { 			    //With licence key only.
-		prepareProvider: true 
+	declarationProvider: true,	//With licence key only.
+	renameProvider: {               //With licence key only.
+	    prepareProvider: true 
 	},
 	typeDefinitionProvider: true,	//With licence key only.
-    selectionRangeProvider: true    //With licence key only.
+        selectionRangeProvider: true,   //With licence key only.
+        codeActionProvider: true,       //With licence key only.
+        executeCommandProvider: {       //With licence key only.
+            commands: ['intelephense.import.symbol', 'intelephense.implement.abstract.method.all', 'intelephense.phpdoc.add'] 
+        },
+        typeHierarchyProvider: true,              //With licence key only.
+        codeLensProvider: {resolveProvider: true} //With licence key only.
 }
 ```
 </details>
 
 #### Configuration Options
+
+Configuration keys below are given in dot notation. The server expects the client to send, for example, `intelephense.files.exclude` as `{"intelephense": {"files": {"exclude": []}`.
+
 <details>
 	<summary>JSON schema for `workspace/configuration` request data</summary>
 	
@@ -129,6 +136,12 @@ interface InitialisationOptions {
         "type": "boolean",
         "default": true,
         "description": "Resolves `ArrayAccess` and `Traversable` implementations that are unioned with a typed array to generic syntax. eg `ArrayAccessOrTraversable|ElementType[]` => `ArrayAccessOrTraversable<mixed, ElementType>`.",
+        "scope": "window"
+    },
+    "intelephense.compatibility.preferPsalmPhpstanPrefixedAnnotations": {
+        "type": "boolean",
+        "default": false,
+        "description": "Prefer `@psalm-` and `@phpstan-` prefixed `@return`, `@var`, `@param` tags when determining symbol types.",
         "scope": "window"
     },
     "intelephense.files.maxSize": {
@@ -171,9 +184,11 @@ interface InitialisationOptions {
         "items": {
             "type": "string",
             "enum": [
+                "aerospike",
                 "amqp",
                 "apache",
                 "apcu",
+                "ast",
                 "bcmath",
                 "blackfire",
                 "bz2",
@@ -182,6 +197,7 @@ interface InitialisationOptions {
                 "com_dotnet",
                 "Core",
                 "couchbase",
+                "couchbase_v2",
                 "crypto",
                 "ctype",
                 "cubrid",
@@ -189,12 +205,16 @@ interface InitialisationOptions {
                 "date",
                 "dba",
                 "decimal",
+                "dio",
                 "dom",
                 "ds",
+                "eio",
+                "elastic_apm",
                 "enchant",
                 "Ev",
                 "event",
                 "exif",
+                "expect",
                 "fann",
                 "FFI",
                 "ffmpeg",
@@ -227,8 +247,10 @@ interface InitialisationOptions {
                 "leveldb",
                 "libevent",
                 "libsodium",
+                "libvirt-php",
                 "libxml",
                 "lua",
+                "LuaSandbox",
                 "lzf",
                 "mailparse",
                 "mapscript",
@@ -254,6 +276,8 @@ interface InitialisationOptions {
                 "oci8",
                 "odbc",
                 "openssl",
+                "opentelemetry",
+                "pam",
                 "parallel",
                 "Parle",
                 "pcntl",
@@ -269,9 +293,11 @@ interface InitialisationOptions {
                 "Phar",
                 "phpdbg",
                 "posix",
+                "pq",
                 "pspell",
                 "pthreads",
                 "radius",
+                "random",
                 "rar",
                 "rdkafka",
                 "readline",
@@ -279,12 +305,15 @@ interface InitialisationOptions {
                 "redis",
                 "Reflection",
                 "regex",
+                "relay",
                 "rpminfo",
                 "rrd",
                 "SaxonC",
                 "session",
                 "shmop",
+                "simple_kafka_client",
                 "SimpleXML",
+                "snappy",
                 "snmp",
                 "soap",
                 "sockets",
@@ -301,7 +330,9 @@ interface InitialisationOptions {
                 "stomp",
                 "suhosin",
                 "superglobals",
+                "svm",
                 "svn",
+                "swoole",
                 "sybase",
                 "sync",
                 "sysvmsg",
@@ -310,6 +341,8 @@ interface InitialisationOptions {
                 "tidy",
                 "tokenizer",
                 "uopz",
+                "uploadprogress",
+                "uuid",
                 "uv",
                 "v8js",
                 "wddx",
@@ -319,7 +352,9 @@ interface InitialisationOptions {
                 "wordpress",
                 "xcache",
                 "xdebug",
+                "xdiff",
                 "xhprof",
+                "xlswriter",
                 "xml",
                 "xmlreader",
                 "xmlrpc",
@@ -337,7 +372,8 @@ interface InitialisationOptions {
                 "zip",
                 "zlib",
                 "zmq",
-                "zookeeper"
+                "zookeeper",
+                "zstd"
             ]
         },
         "default": [
@@ -386,6 +422,7 @@ interface InitialisationOptions {
             "Phar",
             "posix",
             "pspell",
+            "random",
             "readline",
             "Reflection",
             "session",
@@ -440,6 +477,12 @@ interface InitialisationOptions {
         "description": "The maximum number of completion items returned per request.",
         "scope": "window"
     },
+    "intelephense.completion.suggestObjectOperatorStaticMethods": {
+        "type": "boolean",
+        "default": true,
+        "description": "PHP permits the calling of static methods using the object operator eg `$obj->myStaticMethod();`. If you would prefer not to have static methods suggested in this context then set this value to `false`. Defaults to `true`.",
+        "scope": "window"
+    },
     "intelephense.format.enable": {
         "type": "boolean",
         "default": true,
@@ -448,14 +491,14 @@ interface InitialisationOptions {
     },
     "intelephense.format.braces": {
         "type": "string",
-        "default": "psr12",
+        "default": "per",
         "enum": [
-            "psr12",
+            "per",
             "allman",
             "k&r"
         ],
         "enumDescriptions": [
-            "PHP-FIG PSR-2 and PSR-12 style. A mix of Allman and K&R",
+            "PHP-FIG PER-CS style. A mix of Allman and K&R. https://www.php-fig.org/per/coding-style/",
             "Allman. Opening brace on the next line.",
             "K&R (1TBS). Opening brace on the same line."
         ],
@@ -464,27 +507,27 @@ interface InitialisationOptions {
     },
     "intelephense.environment.documentRoot": {
         "type": "string",
-        "description": "The directory of the entry point to the application (index.php). Defaults to the first workspace folder. Used for resolving script inclusion.",
-        "scope": "window"
+        "description": "The directory of the entry point to the application (directory of index.php). Can be absolute or relative to the workspace folder. Used for resolving script inclusion and path suggestions.",
+        "scope": "resource"
     },
     "intelephense.environment.includePaths": {
         "type": "array",
         "items": {
             "type": "string"
         },
-        "description": "The include paths (as individual path items) as defined in the include_path ini setting. Used for resolving script inclusion.",
-        "scope": "window"
+        "description": "The include paths (as individual path items) as defined in the include_path ini setting or paths to external libraries. Can be absolute or relative to the workspace folder. Used for resolving script inclusion and/or adding external symbols to folder.",
+        "scope": "resource"
     },
     "intelephense.environment.phpVersion": {
         "type": "string",
-        "default": "7.4.0",
+        "default": "8.3.0",
         "description": "A semver compatible string that represents the target PHP version. Used for providing version appropriate suggestions and diagnostics. PHP 5.3.0 and greater supported.",
         "scope": "window"
     },
     "intelephense.environment.shortOpenTag": {
         "type": "boolean",
-        "default": false,
-        "description": "When enabled '<?' will be parsed as a PHP open tag. Defaults to false.",
+        "default": true,
+        "description": "When enabled '<?' will be parsed as a PHP open tag. Defaults to true.",
         "scope": "window"
     },
     "intelephense.diagnostics.enable": {
@@ -609,6 +652,18 @@ interface InitialisationOptions {
         "description": "Enables reporting of problems associated with method and class implementations. For example, unimplemented methods or method signature incompatibilities.",
         "scope": "window"
     },
+    "intelephense.diagnostics.relaxedTypeCheck": {
+        "type": "boolean",
+        "default": true,
+        "description": "This setting makes type checking less thorough by allowing contravariant (wider) types to also satisfy a type constraint. This is useful for projects that may have incomplete or innacurate typings. Set to `false` for more thorough type checks. When this setting is `true`, the `noMixedTypeCheck` setting is ignored.",
+        "scope": "window"
+    },
+    "intelephense.diagnostics.noMixedTypeCheck": {
+        "type": "boolean",
+        "default": true,
+        "description": "This setting turns off type checking for the `mixed` type. This is useful for projects that may have incomplete or innacurate typings. Set to `false` to make type checking more thorough by not allowing `mixed` to satisy any type constraint. This setting has no effect when `relaxedTypeCheck` is `true`.",
+        "scope": "window"
+    },
     "intelephense.runtime": {
         "type": "string",
         "description": "Path to a Node.js executable. Use this if you wish to use a different version of Node.js. Defaults to Node.js shipped with VSCode.",
@@ -625,7 +680,10 @@ interface InitialisationOptions {
         "scope": "application"
     },
     "intelephense.telemetry.enabled": {
-        "type": "boolean",
+        "type": [
+            "boolean",
+            "null"
+        ],
         "description": "Anonymous usage and crash data will be sent to Azure Application Insights. Inherits from telemetry.enableTelemetry.",
         "scope": "window",
         "default": null
@@ -640,6 +698,20 @@ interface InitialisationOptions {
         ],
         "description": "Glob patterns matching files and folders that should be excluded when renaming symbols. Rename operation will fail if the symbol definition is found in the excluded files/folders.",
         "scope": "resource"
+    },
+    "intelephense.rename.namespaceMode": {
+        "type": "string",
+        "enum": [
+            "single",
+            "all"
+        ],
+        "default": "single",
+        "enumDescriptions": [
+            "Only symbols defined in the current file are affected. For example, this makes a rename of a namespace the equivalent of a single move class operation.",
+            "All symbols that share this namespace, not necessarily defined in the current file will be affected. For example it would move all classes that share this namespace to the new namespace."
+        ],
+        "description": "Controls the scope of a namespace rename operation.",
+        "scope": "window"
     },
     "intelephense.references.exclude": {
         "type": "array",
@@ -761,6 +833,47 @@ interface InitialisationOptions {
         "type": "boolean",
         "default": false,
         "description": "Fully qualified names will be used for types when true. When false short type names will be used and imported where appropriate. Overrides intelephense.completion.insertUseDeclaration.",
+        "scope": "window"
+    },
+    "intelephense.trace.server": {
+        "type": "string",
+        "enum": [
+            "off",
+            "messages",
+            "verbose"
+        ],
+        "default": "off",
+        "description": "Traces the communication between VSCode and the intelephense language server.",
+        "scope": "window"
+    },
+    "intelephense.codeLens.references.enable": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable a code lens that shows a reference count and command to peek locations.",
+        "scope": "window"
+    },
+    "intelephense.codeLens.implementations.enable": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable a code lens that shows an abstract and interface implementations count and command to peek locations.",
+        "scope": "window"
+    },
+    "intelephense.codeLens.usages.enable": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable a code lens that shows a trait usages count and command to peek locations.",
+        "scope": "window"
+    },
+    "intelephense.codeLens.overrides.enable": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable a code lens that shows method override count and command to peek locations.",
+        "scope": "window"
+    },
+    "intelephense.codeLens.parent.enable": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable a code lens that indicates if a method has a parent implementation and command to peek location.",
         "scope": "window"
     }
 }
