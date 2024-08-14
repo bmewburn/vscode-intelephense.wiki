@@ -1,4 +1,4 @@
-Intelephense does not run any PHP code and instead statically analyses a project. Limited or unexpected language intelligence can sometimes be provided if the framework:
+Intelephense aims to support all frameworks but does not implement framework specific solutions. Intelephense does not run any PHP code and instead statically analyses a project. Limited or unexpected language intelligence can sometimes be provided if the framework:
 
 * Declares types at runtime.
 * Uses interfaces heavily.
