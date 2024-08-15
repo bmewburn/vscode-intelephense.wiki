@@ -1,7 +1,7 @@
 Intelephense aims to support all frameworks but does not implement framework specific solutions. Intelephense does not run any PHP code and instead statically analyses a project. Limited or unexpected language intelligence can sometimes be provided if the framework:
 
-* Declares types at runtime.
-* Uses interfaces heavily.
+* Declares symbols at runtime via bootstrapping code or configuration.
+* Uses interfaces heavily but encourages calling methods only declared on implementations.
 * Uses `__get`/`__call`/`__callStatic` magic heavily.
 * Has insufficient or incorrect type declarations/annotations. 
 
@@ -64,7 +64,7 @@ customView()->customViewMethod();
 
 **Solutions that do not form part of the project executable code and only help Intelephense**
 
-The advantage here is that it can be retrofitted easily to existing code and applies to all usages of the symbol. The disadvantage is that it could suppress an actual error that Intelephense would otherwise detect.
+The advantage here is that it can be retrofitted easily to existing code, applies to all usages of the symbol and executable code remains untouched. The disadvantage is that it could suppress an actual error that Intelephense would otherwise detect.
 
 ```php
 <?php
