@@ -10,7 +10,7 @@ Additional types used in other static analysis engines are not listed here as th
 `mixed` is the supertype of all types. Any other type can be assigned to a type constraint of `mixed`. If intelephense cannot determine a more specific type for a symbol then it is assigned `mixed`. Because of this, Intelephense also allows `mixed` to be assigned to any other type constraint as well, effectively turning off type checking for that particular symbol or expression. To switch off this behaviour you can set `intelephense.diagnostics.relaxedTypeCheck` and `intelephense.diagnostics.noMixedTypeCheck` to `false`. 
 
 ## Bottom Type
-`never` is the subtype of all types. This type can be assigned to any other type constraint. It is used to represent an imposibility in the code and can be used as the return type of a function that exits or always throws an exception.
+`never` is the subtype of all types. This type can be assigned to any other type constraint. It is used to represent an impossibility in the code and can be used as the return type of a function that exits or always throws an exception.
 
 ## Scalar Types
 Any of these types can be assigned to the other unless the `strict_types` directive is used in the file -- `declare(strict_types=1);`. 
