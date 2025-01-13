@@ -1,6 +1,10 @@
 Intelephense will make use of declared types, documented types and inferred types when providing language intelligence. Inferred types will only be computed when a declared or documented type is not found. Where both a documented type and declared type is provided, Intelephense will prefer the documented type. This is because richer type information can be provided via documented types than is currently available in PHP declared types.
 
-Intelephense will type check declared types only and emit diagnostics if there is a type error. In a hierarchy of types, a subtype can be assigned to a supertype constraint. By default, Intelephense also permits the reverse. That is, a super or wider type can be assigned to a sub or narrower type contraint. This behaviour was implemented due to there being no way to inline cast an expression or variable in PHP or PHPDoc. If this behaviour is undesirable, it can be switched off by setting `intelephense.diagnostics.relaxedTypeCheck` to `false`, making the type checking more robust.
+Intelephense will type check declared types only and emit diagnostics if there is a type error. In a hierarchy of types, a subtype can be assigned to a supertype constraint. By default, Intelephense also permits the reverse. That is, a supertype or wider type can be assigned to a subtype or narrower type constraint. This behaviour was implemented due to the inability to inline cast an expression or variable in PHP or PHPDoc. If this behaviour is undesirable, it can be switched off by setting `intelephense.diagnostics.relaxedTypeCheck` to `false`, making the type checking more robust.
+
+Many of the types below can only be used in PHPDoc as documented types. Please see the [PHP type system documentation](https://www.php.net/manual/en/language.types.type-system.php) if you are unfamiliar with the standard PHP types.
+
+Additional types used in other static analysis engines are not listed here as they are not fully supported. Intelephense attempts to fallback to an appropriate alternative in this situation.
 
 ## Top Type
 `mixed` is the supertype of all types. Any other type can be assigned to a type constraint of `mixed`. If intelephense cannot determine a more specific type for a symbol then it is assigned `mixed`. Because of this, Intelephense also allows `mixed` to be assigned to any other type constraint as well, effectively turning off type checking for that particular symbol or expression. To switch off this behaviour you can set `intelephense.diagnostics.relaxedTypeCheck` and `intelephense.diagnostics.noMixedTypeCheck` to `false`. 
@@ -22,9 +26,13 @@ Any of these types can be assigned to the other unless the `strict_types` direct
 * `false`
 * `unset` -- Intelephense borrows the PHP `unset` keyword to use as a type that indicates an undefined variable.
 
+## Literal Types
+* `'myString'` -- String literals are encapsulated in quotes.
+* `1` -- Integer literal.
+
 ## Object Types
 * `object`
-* `A` -- Classes, interfaces, enums can be fully qualified (`\A`) or not. If not fully qualified then the standard PHP name resolution rules apply to determine the fully qualified name. See note on `intelephense.diagnostics.relaxedTypeCheck` at the top of this page.
+* `\MyNs\MyClass` -- Classes, interfaces, enums can be fully qualified or not (`MyClass`). If not fully qualified then the standard PHP name resolution rules apply to determine the fully qualified name. See note on `intelephense.diagnostics.relaxedTypeCheck` at the top of this page.
 * `object{name: string, optional?: string}` -- Object shapes can be used to provide further information on dynamic object properties. This improves completion suggestions and type inference when accessing these properties. Optional properties can be declared by adding a `?` at the end of the name.
 * `static`
 * `self`
@@ -50,3 +58,61 @@ Any of these types can be assigned to the other unless the `strict_types` direct
 ## Intersection Types
 `Type1&Type2&Type3`. A composite type which consists of multiple atomic types. For example a type of `A&B` can be assigned to type `A` and to type `B`. See note on `intelephense.diagnostics.relaxedTypeCheck` at the top of this page.
 
+## Generic Types
+`MyType<TypeArg1, TypeArg2>`. A generic type can be declared using one or many `@template` PHPDoc annotations above the target class. Type arguments can then be supplied in the same order as the `@template` declarations. The following built-in types are templated:
+* `iterable<TKey, TValue>`
+* `Traversable<TKey, TValue>`
+* `array<TKey, TValue>`
+* `Iterator<TKey, TValue>`
+* `IteratorAggregate<TKey, TValue>`
+* `ArrayAccess<TKey, TValue>`
+* `WeakReference<TObject>`
+* `WeakMap<TKey, TValue>`
+* `Fiber<TStart, TResume, TReturn, TSuspend>`
+* `DatePeriod<TDate, TEnd>`
+* `ReflectionAttribute<TObject>`
+* `ReflectionClass<TObject>`
+* `Generator<TKey, TYield, TSend, TReturn>`
+* `ArrayObject<TKey, TValue>`
+* `SplDoublyLinkedList<TValue>`
+* `SplQueue<TValue>`
+* `SplStack<TValue>`
+* `SplHeap<TValue>`
+* `SplMinHeap<TValue>`
+* `SplMaxHeap<TValue>`
+* `SplPriorityQueue<TPriority, TValue>`
+* `SplFixedArray<TValue>`
+* `SplObjectStorage<TObject, TValue>`
+
+## Conditional Return Type
+`(TSubject is TCompare ? TTrue : TFalse)`. Sometimes the return type of a function may depend on the type of a parameter. A conditional type can be used without templates too by using the parameter name. For example, `($myParam is string ? string : null)`. Conditional types must be wrapped in parentheses. Conditional types may also be nested.
+
+## `key-of<TArray>` Type
+This type will resolve to a union of the keys of an array shape.
+
+## Index Access Type
+`TArray[TKey]`. This type will resolve to the type of the value at index `TKey` in `TArray`. It is particularly useful in conjuction with `key-of<TArray>` and shape types for mapping the return type when accessing container items with arbitary strings. For example:
+```php
+<?php
+
+class MyContainerItem {}
+
+class MyContainer
+{
+    /**
+     * @template TMap of array{item: MyContainerItem, other: object}
+     * @template TKey of key-of<TMap>
+     * @param TKey $name 
+     * @return TMap[TKey]
+     */
+    function get($name): mixed {}
+}
+
+$container = new MyContainer();
+$item = $container->get('item'); //$item is MyContainerItem
+```
+
+## Miscellaneous Types
+* `resource`
+* `class-string<T>` -- A `string` where the value is the name of class `T`.
+ 
