@@ -91,7 +91,7 @@ Any of these types can be assigned to the other unless the `strict_types` direct
 This type will resolve to a union of the keys of an array shape.
 
 ## Index Access Type
-`TArray[TKey]`. This type will resolve to the type of the value at index `TKey` in `TArray`. It is particularly useful in conjuction with `key-of<TArray>` and shape types for mapping the return type when accessing container items with arbitary strings. For example:
+`TArray[TKey]`. This type will resolve to the type of the value at index `TKey` in `TArray`. It is particularly useful in conjuction with `key-of<TArray>` and shape types for mapping the return type when accessing container items with arbitrary strings. For example:
 ```php
 <?php
 
