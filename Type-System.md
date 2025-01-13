@@ -1,6 +1,10 @@
-Intelephense will make use of declared types, documented types and inferred types when providing language intelligence. Declared types are provided through standard PHP syntax e.g. `function toString(object $obj): string {}`. Documented types are provided through PHPDoc annotations. Inferred types are computed and will only be done so when a declared or documented type is not found. Where both a documented type and declared type is provided, Intelephense will prefer the documented type. This is because richer type information can be provided via documented types (e.g. generics, typed arrays). Providing declared or documented types can improve the performance of Intelephense and improves the quality of language intelligence.
+Intelephense will make use of declared types, documented types and inferred types when providing language intelligence. 
 
-Intelephense will type check declared types only and emit diagnostics if there is a type error. In a hierarchy of types, a subtype can be assigned to a supertype constraint. By default, Intelephense also permits the reverse. That is, a supertype or wider type can be assigned to a subtype or narrower type constraint. This behaviour was implemented due to the inability to inline cast an expression or variable in PHP or PHPDoc. If this behaviour is undesirable, it can be switched off by setting `intelephense.diagnostics.relaxedTypeCheck` to `false`, making the type checking more robust.
+Declared types are provided through standard PHP syntax e.g. `function toString(object $obj): string {}`. Documented types are provided through PHPDoc annotations. Where both a documented type and declared type is provided, Intelephense will prefer the documented type. This is because richer type information can be provided via documented types (e.g. generics, typed arrays). Providing declared or documented types improves the performance and the quality of language intelligence.
+
+Inferred types are computed by intelephense and will be done so when a declared or documented type is not found or during control flow analysis. When a type is inferred it may be reduced to it's minimal representation. For example, `MyClass|object` would become just `object` because `MyClass` is a subtype of `object`.
+
+Intelephense will type check declared types only and emit diagnostics if there is a type error. In a hierarchy of types, a subtype can be assigned to a supertype constraint. By default, Intelephense also permits the reverse. That is, a supertype or wider type can be assigned to a subtype or narrower type constraint. This behaviour was implemented due to the lack of syntax in PHP or PHPDoc to enable a developer to inline cast an expression or variable. If this behaviour is undesirable, it can be switched off by setting `intelephense.diagnostics.relaxedTypeCheck` to `false`, making the type checking more robust.
 
 Many of the types below can only be used in PHPDoc as documented types. Please see the [PHP type system documentation](https://www.php.net/manual/en/language.types.type-system.php) if you are unfamiliar with the standard PHP types.
 
@@ -57,6 +61,9 @@ Any of these types can be assigned to the other unless the `strict_types` direct
 
 ## Intersection Types
 `Type1&Type2&Type3`. A composite type which consists of multiple atomic types. For example a type of `A&B` can be assigned to type `A` and to type `B`. See note on `intelephense.diagnostics.relaxedTypeCheck` at the top of this page. `$this` should not be used in an intersection type due to ambiguities with by reference parameters.
+
+## DNF Types
+When combining union and intersection types only a single level of nesting is permitted and the union must be the top level. For example, `A|B|(C&D&E)`.
 
 ## Generic Types
 `MyType<TypeArg1, TypeArg2>`. A generic type can be declared using one or many `@template` PHPDoc annotations above the target class. Type arguments can then be supplied in the same order as the `@template` declarations. The following built-in types are templated:
