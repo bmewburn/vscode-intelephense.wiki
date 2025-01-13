@@ -56,7 +56,7 @@ Any of these types can be assigned to the other unless the `strict_types` direct
 `Type1|Type2|Type3`. A type which may have multiple atomic type representations. For example a type constraint of `A|B` can be assigned type `A` or `B`. See note on `intelephense.diagnostics.relaxedTypeCheck` at the top of this page.
 
 ## Intersection Types
-`Type1&Type2&Type3`. A composite type which consists of multiple atomic types. For example a type of `A&B` can be assigned to type `A` and to type `B`. See note on `intelephense.diagnostics.relaxedTypeCheck` at the top of this page.
+`Type1&Type2&Type3`. A composite type which consists of multiple atomic types. For example a type of `A&B` can be assigned to type `A` and to type `B`. See note on `intelephense.diagnostics.relaxedTypeCheck` at the top of this page. `$this` should not be used in an intersection type due to ambiguities with by reference parameters.
 
 ## Generic Types
 `MyType<TypeArg1, TypeArg2>`. A generic type can be declared using one or many `@template` PHPDoc annotations above the target class. Type arguments can then be supplied in the same order as the `@template` declarations. The following built-in types are templated:
